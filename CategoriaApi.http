@@ -1,0 +1,43 @@
+@CategoriaApi_HostAddress = http://localhost:5135
+
+### Obtener todas las categorías
+GET {{CategoriaApi_HostAddress}}/api/categorias
+Accept: application/json
+
+###
+
+### Obtener categoría por ID
+GET {{CategoriaApi_HostAddress}}/api/categorias/1
+Accept: application/json
+
+###
+
+### Crear categoría
+POST {{CategoriaApi_HostAddress}}/api/categorias
+Content-Type: application/json
+
+{
+  "codigo": "CAT003",
+  "nombre": "Deportes",
+  "descripcion": "Artículos deportivos"
+}
+
+###
+
+### Actualizar categoría
+PUT {{CategoriaApi_HostAddress}}/api/categorias/1
+Content-Type: application/json
+
+{
+  "codigo": "CAT001-UPD",
+  "nombre": "Tecnología Actualizada",
+  "descripcion": "Productos electrónicos y tecnología"
+}
+
+###
+
+### Eliminar categoría
+DELETE {{CategoriaApi_HostAddress}}/api/categorias/2
+Accept: application/json
+
+###

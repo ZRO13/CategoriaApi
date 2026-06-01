@@ -1,9 +1,6 @@
-﻿// Controllers/CategoriasController.cs
-using CategoriaApi.Models;
+﻿using CategoriaApi.Models;
 using CategoriaApi.Services;
 using Microsoft.AspNetCore.Mvc;
-using CategoriaApi.Models;
-using CategoriaApi.Services;
 
 namespace CategoriaApi.Controllers
 {
@@ -18,44 +15,100 @@ namespace CategoriaApi.Controllers
             _categoriaService = categoriaService;
         }
 
-        // GET: api/categorias
         [HttpGet]
         public IActionResult ObtenerTodas()
         {
-            var categorias = _categoriaService.ObtenerTodas();
-
-            return Ok(categorias);
+            return Ok(_categoriaService.ObtenerTodas());
         }
 
-        // GET: api/categorias/1
         [HttpGet("{id}")]
         public IActionResult ObtenerPorId(int id)
         {
+            if (id <= 0)
+            {
+                return BadRequest(new
+                {
+                    mensaje = "El id debe ser mayor que cero"
+                });
+            }
+
             var categoria = _categoriaService.ObtenerPorId(id);
 
-            if (categoria == null)
-                return NotFound();
+            if (categoria is null)
+            {
+                return NotFound(new
+                {
+                    mensaje = "Categoría no encontrada"
+                });
+            }
 
             return Ok(categoria);
         }
 
-        // POST: api/categorias
         [HttpPost]
         public IActionResult Crear([FromBody] Categoria categoria)
         {
+            if (categoria is null)
+            {
+                return BadRequest(new
+                {
+                    mensaje = "La categoría es obligatoria"
+                });
+            }
+
+            if (string.IsNullOrWhiteSpace(categoria.Nombre))
+            {
+                return BadRequest(new
+                {
+                    mensaje = "El nombre es obligatorio"
+                });
+            }
+
             var nuevaCategoria = _categoriaService.Crear(categoria);
 
-            return Ok(nuevaCategoria);
+            return CreatedAtAction(
+                nameof(ObtenerPorId),
+                new { id = nuevaCategoria.Id },
+                nuevaCategoria
+            );
         }
 
-        // PUT: api/categorias/1
         [HttpPut("{id}")]
         public IActionResult Actualizar(int id, [FromBody] Categoria categoria)
         {
+            if (id <= 0)
+            {
+                return BadRequest(new
+                {
+                    mensaje = "El id debe ser mayor que cero"
+                });
+            }
+
+            if (categoria is null)
+            {
+                return BadRequest(new
+                {
+                    mensaje = "La categoría es obligatoria"
+                });
+            }
+
+            if (string.IsNullOrWhiteSpace(categoria.Nombre))
+            {
+                return BadRequest(new
+                {
+                    mensaje = "El nombre es obligatorio"
+                });
+            }
+
             var actualizado = _categoriaService.Actualizar(id, categoria);
 
             if (!actualizado)
-                return NotFound();
+            {
+                return NotFound(new
+                {
+                    mensaje = "Categoría no encontrada"
+                });
+            }
 
             return Ok(new
             {
@@ -63,14 +116,26 @@ namespace CategoriaApi.Controllers
             });
         }
 
-        // DELETE: api/categorias/1
         [HttpDelete("{id}")]
         public IActionResult Eliminar(int id)
         {
+            if (id <= 0)
+            {
+                return BadRequest(new
+                {
+                    mensaje = "El id debe ser mayor que cero"
+                });
+            }
+
             var eliminado = _categoriaService.Eliminar(id);
 
             if (!eliminado)
-                return NotFound();
+            {
+                return NotFound(new
+                {
+                    mensaje = "Categoría no encontrada"
+                });
+            }
 
             return Ok(new
             {

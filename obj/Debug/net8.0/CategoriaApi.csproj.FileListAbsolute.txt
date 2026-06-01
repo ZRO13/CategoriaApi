@@ -33,3 +33,4 @@ C:\Users\Admin\source\repos\CategoriaApi\CategoriaApi\obj\Debug\net8.0\refint\Ca
 C:\Users\Admin\source\repos\CategoriaApi\CategoriaApi\obj\Debug\net8.0\CategoriaApi.pdb
 C:\Users\Admin\source\repos\CategoriaApi\CategoriaApi\obj\Debug\net8.0\CategoriaApi.genruntimeconfig.cache
 C:\Users\Admin\source\repos\CategoriaApi\CategoriaApi\obj\Debug\net8.0\ref\CategoriaApi.dll
+C:\Users\Admin\source\repos\CategoriaApi\CategoriaApi\obj\Debug\net8.0\CategoriaApi.sourcelink.json

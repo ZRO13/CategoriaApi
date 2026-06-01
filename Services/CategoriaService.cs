@@ -1,5 +1,4 @@
-﻿// Services/CategoriaService.cs
-using CategoriaApi.Models;
+﻿using CategoriaApi.Models;
 using CategoriaApi.Services;
 using CategoriaApi.Models;
 
@@ -7,22 +6,28 @@ namespace CategoriaApi.Services
 {
     public class CategoriaService : ICategoriaService
     {
-        // Lista en memoria
         private static List<Categoria> _categorias = new List<Categoria>
         {
             new Categoria
             {
                 Id = 1,
-                Codigo = "CAT001",
+                Codigo = "01",
                 Nombre = "Tecnología",
                 Descripcion = "Productos tecnológicos"
             },
             new Categoria
             {
                 Id = 2,
-                Codigo = "CAT002",
+                Codigo = "02",
                 Nombre = "Ropa",
                 Descripcion = "Prendas de vestir"
+            },  
+            new Categoria
+            {
+                Id = 3,
+                Codigo = "03",
+                Nombre = "Comestibles",
+                Descripcion = "Alimentos"
             }
         };
 

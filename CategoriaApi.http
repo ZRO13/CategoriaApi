@@ -6,13 +6,13 @@ Accept: application/json
 
 ###
 
-### Obtener categoría por ID
-GET {{CategoriaApi_HostAddress}}/api/categorias/1
+### Obtener categorIa por ID
+GET {{CategoriaApi_HostAddress}}/api/categorias/2
 Accept: application/json
 
 ###
 
-### Crear categoría
+### Crear categoria
 POST {{CategoriaApi_HostAddress}}/api/categorias
 Content-Type: application/json
 
@@ -24,7 +24,7 @@ Content-Type: application/json
 
 ###
 
-### Actualizar categoría
+### Actualizar categoria
 PUT {{CategoriaApi_HostAddress}}/api/categorias/1
 Content-Type: application/json
 
@@ -36,7 +36,7 @@ Content-Type: application/json
 
 ###
 
-### Eliminar categoría
+### Eliminar categoria
 DELETE {{CategoriaApi_HostAddress}}/api/categorias/2
 Accept: application/json
 
